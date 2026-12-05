@@ -1,0 +1,438 @@
+:root {
+  --bg-chassis: #141916;
+  --bg-panel: #1c231f;
+  --bg-parchment: #efe9dc;
+  --bg-parchment-deep: #e2d9c5;
+  --ink-light: #efe9dc;
+  --ink-muted: #9aa89f;
+  --ink-dark: #18201b;
+  --ink-dark-muted: #556159;
+  --accent-moss: #3d7a5e;
+  --accent-amber: #c98a2c;
+  --accent-rust: #b84a39;
+  --border-brass: #7c6842;
+  --border-dark: #2c3630;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-chassis);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+/* Haupt-Querformat-Rahmen */
+.app-shell {
+  display: grid;
+  grid-template-rows: 46px 1fr 54px;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(to right, rgba(201, 138, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 138, 44, 0.04) 1px, transparent 1px),
+    var(--bg-chassis);
+  background-size: 24px 24px;
+}
+
+/* Obere Leiste */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-brass);
+}
+
+.wing-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.rivet {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  border: 1px solid #3c2a0d;
+  flex-shrink: 0;
+}
+
+.top-resources {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.res-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-dark);
+  background: rgba(239, 233, 220, 0.05);
+  font-size: 12px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  background: transparent;
+  color: var(--ink-light);
+  border: 1px solid var(--border-dark);
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.icon-btn.active {
+  border-color: var(--accent-moss);
+  color: #8fd1b1;
+}
+
+/* Hauptbühne (2 Spalten im Querformat) */
+.stage-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 0;
+}
+
+.panel-frame {
+  border: 1px solid var(--border-brass);
+  background: var(--bg-panel);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.panel-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Beete links */
+.plots-list {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.plot-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-parchment);
+  color: var(--ink-dark);
+  cursor: pointer;
+  transition: transform 80ms ease, border-color 120ms ease;
+}
+
+.plot-card:active {
+  transform: scale(0.99);
+}
+
+.plot-card.ready {
+  border-color: var(--accent-moss);
+  box-shadow: inset 0 0 0 1px var(--accent-moss);
+  background: #f6f2e8;
+}
+
+.plot-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.plot-meta {
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+  margin-top: 2px;
+}
+
+.meter-track {
+  height: 7px;
+  background: #cfc5b0;
+  border: 1px solid #8a7f69;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--accent-moss);
+  transition: width 90ms linear;
+}
+
+.plot-card.ready .meter-fill {
+  background: var(--accent-amber);
+}
+
+.plot-action-tag {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--ink-dark-muted);
+  background: var(--bg-parchment-deep);
+  color: var(--ink-dark);
+}
+
+.plot-card.ready .plot-action-tag {
+  background: var(--accent-moss);
+  border-color: var(--accent-moss);
+  color: #fff;
+}
+
+/* Restaurierungs-Blaupause rechts */
+.blueprint-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-parchment);
+  color: var(--ink-dark);
+  border: 1px solid #b5a78c;
+  padding: 8px 10px;
+}
+
+.blueprint-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #9d8f74;
+  padding-bottom: 5px;
+}
+
+.blueprint-code {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark-muted);
+}
+
+.slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.slot-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid #b8ab92;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+
+.slot-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--ink-dark);
+  background: var(--accent-amber);
+  color: #16140f;
+  cursor: pointer;
+}
+
+.slot-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: #cfc5b0;
+}
+
+.stage-progress-bar {
+  height: 8px;
+  background: #d3c8b2;
+  border: 1px solid #8a7f69;
+  margin-top: 4px;
+}
+
+.stage-progress-fill {
+  height: 100%;
+  background: var(--accent-amber);
+  transition: width 160ms ease;
+}
+
+.perk-line {
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+  margin-top: 5px;
+}
+
+/* Unteres Inventar-Deck */
+.bottom-deck {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-brass);
+}
+
+.deck-btn {
+  border: 1px solid var(--border-dark);
+  background: #131815;
+  color: var(--ink-light);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.deck-btn.inv-main {
+  border-color: var(--accent-amber);
+  color: #f3c677;
+}
+
+.deck-btn.active {
+  background: var(--bg-parchment);
+  color: var(--ink-dark);
+  border-color: var(--bg-parchment);
+}
+
+/* Ausfahrbare Schublade */
+.drawer-overlay {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 54px;
+  height: 62%;
+  background: var(--bg-parchment);
+  color: var(--ink-dark);
+  border: 2px solid var(--border-brass);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #9d8f74;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.drawer-body {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.card-item {
+  border: 1px solid #b5a78c;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.action-btn {
+  padding: 5px 8px;
+  border: 1px solid var(--ink-dark);
+  background: var(--accent-moss);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-btn:disabled {
+  background: #c8bea9;
+  color: #5c574d;
+  border-color: #9d927c;
+  cursor: not-allowed;
+}
+
+.close-btn {
+  border: 1px solid var(--ink-dark);
+  background: var(--bg-parchment-deep);
+  color: var(--ink-dark);
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Offline-Schichtbericht */
+.report-banner {
+  position: fixed;
+  inset: 14% 18%;
+  background: var(--bg-parchment);
+  color: var(--ink-dark);
+  border: 2px solid var(--accent-amber);
+  z-index: 30;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
